@@ -1,0 +1,273 @@
+/* styles.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 50%, #80deea 100%);
+    color: #01579b;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Efecto de nieve */
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Header */
+.hero {
+    background: linear-gradient(135deg, #0277bd 0%, #01579b 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    letter-spacing: 2px;
+    font-family: Georgia, serif;
+}
+
+.poem {
+    font-size: 1.4em;
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 2;
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+/* Navegación */
+.nav-buttons {
+    text-align: center;
+    padding: 30px;
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.9);
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.btn-recursos {
+    display: inline-block;
+    background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+    color: white;
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,150,136,0.3);
+}
+
+.btn-recursos:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,150,136,0.4);
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Tarjetas */
+.card {
+    background: white;
+    border-radius: 25px;
+    margin-bottom: 40px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(1,87,155,0.15);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(1,87,155,0.2);
+}
+
+.card-content {
+    padding: 40px;
+}
+
+.card h2 {
+    color: #01579b;
+    font-size: 2em;
+    margin-bottom: 25px;
+    text-align: center;
+    border-bottom: 3px solid #4dd0e1;
+    padding-bottom: 15px;
+}
+
+.card-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.image-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.image-grid img:hover {
+    transform: scale(1.05);
+}
+
+.why-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.why-images img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.card p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: #0277bd;
+    text-align: justify;
+}
+
+/* Secciones específicas */
+.arctic-info {
+    border-left: 5px solid #00bcd4;
+}
+
+.animals {
+    border-left: 5px solid #26c6da;
+}
+
+.inuit {
+    border-left: 5px solid #4dd0e1;
+}
+
+.climate {
+    border-left: 5px solid #ff5722;
+}
+
+.why-campaign {
+    border-left: 5px solid #0097a7;
+    background: linear-gradient(135deg, #ffffff 0%, #e0f7fa 100%);
+}
+
+/* Footer motivacional */
+.motivational-footer {
+    background: linear-gradient(135deg, #01579b 0%, #0277bd 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    margin-top: 40px;
+}
+
+.motivational-quote {
+    font-size: 2em;
+    font-style: italic;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.author {
+    font-size: 1.2em;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.cta-final {
+    margin-top: 20px;
+}
+
+.btn-action {
+    display: inline-block;
+    background: white;
+    color: #01579b;
+    padding: 18px 50px;
+    text-decoration: none;
+    border-radius: 35px;
+    font-weight: bold;
+    font-size: 1.2em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-action:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2em;
+    }
+    
+    .poem {
+        font-size: 1.1em;
+        padding: 20px;
+    }
+    
+    .card-content {
+        padding: 25px;
+    }
+    
+    .card h2 {
+        font-size: 1.5em;
+    }
+    
+    .motivational-quote {
+        font-size: 1.4em;
+    }
+}

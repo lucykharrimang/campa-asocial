@@ -1,0 +1,283 @@
+/* Estilos para la página de Recursos */
+
+.resources-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 60px 20px;
+    text-align: center;
+    color: white;
+    border-bottom: 5px solid #008fab;
+}
+
+.resources-hero h1 {
+    margin: 0;
+    animation: slideInDown 0.6s ease-out;
+}
+
+.resources-hero p {
+    margin: 15px 0 0 0;
+    animation: slideInUp 0.6s ease-out 0.2s both;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Grid de Recursos */
+.container-recursos {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Tarjetas de Recursos */
+.recurso-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    cursor: pointer;
+}
+
+.recurso-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 16px 40px rgba(0, 143, 171, 0.2);
+}
+
+.recurso-imagen {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+.recurso-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.recurso-card:hover .recurso-imagen img {
+    transform: scale(1.05);
+}
+
+.recurso-contenido {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.recurso-contenido h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.5em;
+    line-height: 1.4;
+}
+
+.recurso-contenido p {
+    margin: 0 0 15px 0;
+    color: #555;
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+.recurso-contenido ul {
+    list-style: none;
+    padding: 0;
+    flex-grow: 1;
+}
+
+.recurso-contenido ul li {
+    padding: 8px 0;
+    color: #666;
+    font-size: 0.95em;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.recurso-contenido ul li:last-child {
+    border-bottom: none;
+}
+
+/* Botones de Recursos */
+.btn-recurso {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95em;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-recurso:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Sección de Inspiración */
+.seccion-inspiracion {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+    border-radius: 20px;
+    padding: 50px 30px;
+    text-align: center;
+    margin: 60px 20px;
+    border-left: 5px solid #008fab;
+    border-right: 5px solid #667eea;
+}
+
+.seccion-inspiracion p {
+    color: #333;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-contenido {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-contenido h2 {
+    color: #008fab;
+    margin-top: 0;
+    font-style: italic;
+}
+
+.modal-contenido p {
+    color: #555;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.close {
+    color: #999;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .recursos-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .resources-hero h1 {
+        font-size: 2em;
+    }
+
+    .recursos-grid {
+        margin-bottom: 40px;
+    }
+
+    .seccion-inspiracion {
+        margin: 40px 10px;
+        padding: 30px 20px;
+    }
+
+    .modal-contenido {
+        width: 95%;
+        margin: 30% auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .resources-hero {
+        padding: 40px 15px;
+    }
+
+    .resources-hero h1 {
+        font-size: 1.8em;
+    }
+
+    .container-recursos {
+        padding: 20px 10px;
+    }
+
+    .recurso-imagen {
+        height: 200px;
+    }
+
+    .recurso-contenido {
+        padding: 20px;
+    }
+}
